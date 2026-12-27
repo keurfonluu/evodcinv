@@ -61,3 +61,23 @@ def test_dispersion_error(monkeypatch):
     model.configure()
     x = np.array([0.02, 0.2, 1.0, 0.3, 0.3])
     assert model._misfit_function(x, helpers.curves) == np.inf
+
+
+def test_joint_modes_use_independent_period_grids():
+    from disba import PhaseDispersion
+
+    model = copy.deepcopy(helpers.model)
+    model.configure(density=lambda vp: 2.0)
+    x = np.array([0.03, 0.2, 1.0, 0.3, 0.3])
+    forward = PhaseDispersion(*model.transform(x).T, dc=0.001)
+    periods = np.array([0.05, 0.06, 0.07])
+    fundamental = forward(periods, mode=0)
+    higher = forward(periods[:2], mode=1)
+    assert len(higher.period) == 2
+    curves = [
+        Curve(fundamental.period, fundamental.velocity + 0.01, mode=0),
+        Curve(higher.period, higher.velocity + 0.03, mode=1),
+    ]
+
+    # Equal weights give the mean of the two per-mode RMSEs.
+    assert model._misfit_function(x, curves) == pytest.approx(0.02)
