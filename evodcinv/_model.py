@@ -423,7 +423,7 @@ class EarthModel:
                 error_extra += extra_term(x)
 
             if np.isinf(error_extra):
-                return np.Inf
+                return np.inf
 
         error = 0.0
         weights_sum = 0.0
@@ -466,10 +466,10 @@ class EarthModel:
                     weights_sum += curve.weight
 
                 else:
-                    return np.Inf
+                    return np.inf
 
             except DispersionError:
-                return np.Inf
+                return np.inf
 
         if normalize_weights:
             error /= weights_sum

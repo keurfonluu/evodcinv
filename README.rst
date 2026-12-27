@@ -113,6 +113,27 @@ Expected output:
     Best model misfit: 0.0038
     --------------------------------------------------------------------------------
 
+Joint inversion of multiple modes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Run ``python examples/multimode.py`` from the repository root after
+installation. The example fits fundamental and first higher mode Rayleigh
+phase velocities and reports a separate RMSE for each mode.
+
+Pass one ``Curve`` per mode to a single ``model.invert(curves)`` call. Use the
+periods actually returned by the forward solver for that mode. A higher
+mode can end before the fundamental, so do not pad either curve with zeros
+or assign both velocity arrays the same period vector.
+
+When testing recovery, check that the search space can represent the
+synthetic model. The example has two finite layers and a half-space, so
+it uses three ``Layer`` objects. Its first two Vp/Vs ratios (2.5 and about
+6.43) imply Poisson's ratios of about 0.405 and 0.488, both outside the
+default range of 0.2 to 0.4. The example fixes thicknesses and Poisson's
+ratios and uses a known density relation to isolate Vs. For real data,
+choose physically justified constraints and check each mode's coverage
+and residuals separately. A good fit does not imply a unique model.
+
 Contributing
 ------------
 
