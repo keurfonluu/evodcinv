@@ -12,7 +12,7 @@ class ProgressBar(IncrementalBar):
             "%(percent)3d%% [%(elapsed_td)s / %(eta_td)s] - Misfit: %(misfit)s"
         )
         self.check_tty = False
-        self.misfit = np.Inf
+        self.misfit = np.inf
 
     @property
     def misfit(self):
